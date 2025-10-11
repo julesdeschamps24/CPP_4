@@ -1,0 +1,21 @@
+#pragma once
+
+#include <string>
+#include <iostream>
+
+class WrongAnimal
+{
+	 public:
+		WrongAnimal();
+		WrongAnimal(const WrongAnimal &copy);
+		WrongAnimal &operator=(const WrongAnimal &other);
+		~WrongAnimal();
+
+		const std::string& getType() const;
+
+		void makeSound() const;
+		
+	 protected:
+		std::string _type;
+		
+};
