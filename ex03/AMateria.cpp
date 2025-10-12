@@ -1,0 +1,13 @@
+#include "AMateria.hpp"
+
+AMateria::AMateria(std::string const & type): _type(type) {}
+
+AMateria::AMateria(const AMateria& copy) { *this = copy; }
+
+AMateria& AMateria::operator=(const AMateria& other) {
+	if( this != &other )
+		_type = other._type;
+	return (*this);
+}
+
+AMateria::~AMateria() {}
