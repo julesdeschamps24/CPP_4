@@ -1,7 +1,6 @@
 #pragma once 
 
 #include "ICharacter.hpp"
-#include <string>
 
 class Character : public ICharacter
 {

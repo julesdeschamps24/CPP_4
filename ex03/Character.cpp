@@ -7,6 +7,8 @@ Character::Character( std::string name ) :_name(name) {
 }
 
 Character::Character(const Character& copy) {
+	for (int i = 0; i != 4; i++)
+		_stuff[i] = NULL;
 	*this = copy;
 }
 Character& Character::operator=(const Character& other) {
@@ -14,25 +16,35 @@ Character& Character::operator=(const Character& other) {
 	{
 		_name = other._name;
 		for (int i = 0; i != 4; i++)
-			_stuff[i] = other._stuff[i];
+			if(other._stuff[i] != NULL)
+				_stuff[i] = other._stuff[i]->clone();
 	}
 	return (*this);
 }
 
-Character::~Character() {}
+Character::~Character() {
+	for (int i = 0; i != 4; i++)
+		if(_stuff[i] != NULL)
+			delete _stuff[i];
+}
 
 std::string const & Character::getName() const {return (_name);}
 
 void Character::equip(AMateria* m) {
 	for (int i = 0; i != 4; i++)
 	{
+		if(_stuff[i] == m)
+		{
+			std::cout << "Materia already equiped" << std::endl;
+			return;
+		}
 		if(_stuff[i] == NULL)
 		{
 			_stuff[i] = m;
 			return;
 		}
 	}
-	std::cout << "inventory of " << getName() <<" is already full" << std::endl;
+	std::cout << "Inventory of " << getName() <<" is full, delete this Materia in the main" << std::endl;
 }
 
 void Character::unequip(int idx) {
@@ -56,5 +68,11 @@ void Character::use(int idx, ICharacter& target) {
 		std::cerr << "Error: index of use is out of scope" << std::endl;
 		return;
 	}
-	target.use(idx, target);
+	if(_stuff[idx] == NULL)
+	{
+		std::cerr << "Slot " << idx << " is empty" << std::endl;
+		return;
+	}
+	_stuff[idx]->use(target);
+	
 }
