@@ -4,7 +4,8 @@
 
 Dog::Dog(): Animal(), _brain(new Brain()) { 
 	_type = "Dog"; 
-	std::cout << "Dog constructor called" << std::endl;
+	if(MESSAGE)
+		std::cout << "Dog constructor called" << std::endl;
 }
 
 Dog::Dog(const Dog &copy) : Animal(copy), _brain(NULL) {
@@ -24,7 +25,8 @@ Dog& Dog::operator=(const Dog &other) {
 
 Dog::~Dog() {
 	delete _brain;
-	std::cout << "Dog destructor called" << std::endl;	
+	if(MESSAGE)
+		std::cout << "Dog destructor called" << std::endl;	
 }
 
 Brain* Dog::getBrain() const { return (_brain); };

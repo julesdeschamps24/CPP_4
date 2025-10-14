@@ -1,8 +1,9 @@
 #include "Brain.hpp"
-#include <string>
+#include "Animal.hpp"
 
 Brain::Brain() {
-	std::cout << "Brain constructor called" << std::endl;
+	if(MESSAGE)
+		std::cout << "Brain constructor called" << std::endl;
 	for (int i = 0; i != 100; i++)
 		_ideas[i] = "empty";
 
@@ -20,7 +21,8 @@ Brain& Brain::operator=(const Brain& other) {
 }
 
 Brain::~Brain() {
-	std::cout << "Brain destructor called" << std::endl;
+	if(MESSAGE)
+		std::cout << "Brain destructor called" << std::endl;
 }
 
 void Brain::setIdea(int i, const std::string& idea) {  

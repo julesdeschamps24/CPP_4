@@ -26,12 +26,14 @@ int	main(void)
 			if(j < 3)
 				std::cout << array[i]->getType() << " thinks about " << array[i]->getBrain()->getIdea(j) << std::endl;
 		}
+		std::cout << std::endl;
 	}
 	for (int i = 0; i != 100; i++)
 		delete array[i];
 	}
 	{
-		std::cout << "\n\n" << std::endl;
+		if(MESSAGE)
+			std::cout << "\n\n" << std::endl;
 		Dog a;
 		Dog b = a;
 	}

@@ -4,6 +4,8 @@
 #include <string>
 #include <iostream>
 
+#define MESSAGE 1
+
 class Animal
 {
 	 public:

@@ -2,7 +2,8 @@
 
 Animal::Animal() 
 	: _type("other") { 
-	std::cout << "Animal constructor called" << std::endl;
+	if(MESSAGE)
+		std::cout << "Animal constructor called" << std::endl;
 }
 
 Animal::Animal(const Animal &copy){
@@ -16,7 +17,8 @@ Animal& Animal::operator=(const Animal &other) {
 }
 
 Animal::~Animal() {
-	std::cout << "Animal destructor called" << std::endl;
+	if(MESSAGE)
+		std::cout << "Animal destructor called" << std::endl;
 }
 
 const std::string& Animal::getType() const { return (_type); }

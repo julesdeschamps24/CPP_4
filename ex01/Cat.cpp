@@ -4,7 +4,8 @@
 
 Cat::Cat() : Animal() { 
 	_type = "Cat";
-	std::cout << "Cat constructor called" << std::endl;
+	if(MESSAGE)
+		std::cout << "Cat constructor called" << std::endl;
 	_brain = new Brain();
 }
 
@@ -24,7 +25,8 @@ Cat& Cat::operator=(const Cat &other) {
 }
 
 Cat::~Cat() {
-	std::cout << "Cat destructor called" << std::endl;
+	if(MESSAGE)
+		std::cout << "Cat destructor called" << std::endl;
 	delete _brain;
 }
 
